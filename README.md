@@ -96,9 +96,10 @@ The range rule left one delayed clip and one acceptable clip unresolved. Reviewi
 
 ### Reproduce the checks
 
-Run these offline from the repository root with Python 3.11, Node.js and FFmpeg. The fixture check validates the bundled source clips against their recorded hashes.
+Run these offline from the repository root with Python 3.11, Node.js and FFmpeg. The interface tests read the generated HTML. The fixture check validates the bundled source clips against their recorded hashes.
 
 ```sh
+node build.cjs
 node --test test.cjs review-ui.test.cjs threshold.test.cjs onset.test.cjs
 python -B -m unittest discover -s field -p test_puffer.py
 python -B media/fixtures.py

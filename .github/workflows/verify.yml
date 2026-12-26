@@ -25,12 +25,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Verify three reference videos
         run: python -B media/fixtures.py
+      - name: Build the offline viewer for the interface tests
+        run: node build.cjs
       - name: Check matching, thresholds and onset selection
         run: node --test test.cjs review-ui.test.cjs threshold.test.cjs onset.test.cjs
       - name: Check playback logs
         run: python -B -m unittest discover -s field -p test_puffer.py
-      - name: Build offline and hosted versions
+      - name: Build the site and verify the offline download
         run: |
-          node build.cjs
           python -B web-build.py
           python -B offline.py
