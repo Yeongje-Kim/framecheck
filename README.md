@@ -2,7 +2,7 @@
 
 **Find the first confirmed delay in a video feed.** Open a source recording and its output side by side, inspect the images on either side of the delay limit, and export the evidence. Your own videos stay on your device.
 
-[Open FrameCheck](https://framecheck-genhacks.vercel.app/) · [Watch the 108-second demo](https://framecheck-genhacks.vercel.app/demo/) · [Read the guide](https://framecheck-genhacks.vercel.app/README.html) · [한국어로 열기](https://framecheck-genhacks.vercel.app/#ko)
+[Open FrameCheck](https://framecheck-genhacks.vercel.app/) · [Watch the 112-second demo](https://framecheck-genhacks.vercel.app/demo/) · [Read the guide](https://framecheck-genhacks.vercel.app/README.html) · [한국어로 열기](https://framecheck-genhacks.vercel.app/#ko)
 
 ## How far behind are the cars?
 
@@ -117,6 +117,6 @@ python -B holdout/run.py
 
 ## Related work
 
-The [Puffer study](field/README.md) ranks playback traces for a limited review budget using public buffer logs. It evaluates a separate task. The [QNX case study](https://framecheck-genhacks.vercel.app/QNX.html) describes an earlier rear-camera warning workflow. FrameCheck runs independently of QNX.
+The [Puffer study](field/README.md) ranks playback traces for a limited review budget using public buffer logs. It evaluates a separate task. The [QNX case study](https://framecheck-genhacks.vercel.app/QNX.html) describes an earlier rear-camera warning workflow. FrameCheck runs independently of QNX. The demo reuses the opening cabin illustration and closing exterior illustration from the creator’s earlier QNX Figma project.
 
 [Sources and development credits](NOTICE.md) · [Opening image](demo/FrameCheck-Cover.jpg) · [English captions](demo/FrameCheck-Demo.en.srt) · [Korean captions](demo/FrameCheck-Demo.ko.srt)

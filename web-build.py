@@ -205,7 +205,7 @@ def parse_cues(source, name, duration):
 
 def demo(files):
     stem = "FrameCheck-Demo"
-    duration = 108
+    duration = 112
     files[f"demo/{stem}.en.mp4"] = (BASE / f"demo/{stem}.en.mp4").read_bytes()
     cover = (BASE / "demo/FrameCheck-Cover.jpg").read_bytes()
     require(cover.startswith(b"\xff\xd8\xff") and cover.endswith(b"\xff\xd9"), "Invalid JPEG cover")
@@ -238,7 +238,7 @@ ways to handle a backlog. Taking the newest frame cut the final gap from 2,100 m
 to 100 ms and skipped 40 frames in this run.</p>
 <p><a href="../index.html">Try the same recording</a> · <a href="../loopback/README.html">Inspect all nine runs</a></p>
 <details class="transcript"><summary>Read the English transcript</summary>{transcript}</details>
-<p>English narration generated in ElevenLabs with the creator’s own voice model.</p>
+<p>ElevenLabs generated the English narration with the creator’s own voice model. The opening cabin view and closing exterior view come from the creator’s earlier QNX Figma project.</p>
 <p><a href="{stem}.en.mp4">MP4 video</a> ·
 <a href="{stem}.en.srt" download>English captions</a> ·
 <a href="{stem}.ko.srt" download>한국어 자막</a></p>""", "../")

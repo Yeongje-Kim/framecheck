@@ -171,3 +171,7 @@ at frame 30,
 39
 00:01:45,550 --> 00:01:47,600
 and step forward once.
+
+40
+00:01:48,450 --> 00:01:50,350
+Thank you for watching.

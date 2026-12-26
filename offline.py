@@ -27,10 +27,10 @@ media = site / "demo" / "FrameCheck-Demo.en.mp4"
 video, audio = json.loads(subprocess.check_output([
     "ffprobe","-v","error","-of","json","-show_streams",str(media)
 ]))["streams"]
-assert (video["codec_name"], video["width"], video["height"], int(video["nb_frames"])) == ("h264", 1920, 1080, 2160)
+assert (video["codec_name"], video["width"], video["height"], int(video["nb_frames"])) == ("h264", 1920, 1080, 2240)
 assert video["avg_frame_rate"] == "20/1"
 assert audio["codec_name"] == "aac" and audio["channels"] == 2
-duration = 108
+duration = 112
 assert all(abs(float(stream["duration"]) - duration) < 0.03 for stream in (video,audio))
 assert files["demo/FrameCheck-Demo.en.mp4"] == (root / "demo/FrameCheck-Demo.en.mp4").read_bytes()
 timings = []
@@ -40,7 +40,7 @@ for lang in ("en", "ko"):
     assert source == (root / (stem + ".srt")).read_text(encoding="utf-8-sig")
     marks = [line for line in source.splitlines() if "-->" in line]
     vtt = [line for line in files[stem + ".vtt"].decode("utf-8").splitlines() if "-->" in line]
-    assert len(marks) == 39 and vtt == [
+    assert len(marks) == 40 and vtt == [
         line.replace(",", ".") + (" line:0" if n in (12, 18, 19, 20) else "")
         for n, line in enumerate(marks, 1)]
     timings.append(marks)
