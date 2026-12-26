@@ -56,6 +56,11 @@ main{{padding:clamp(24px,5vw,56px) 0 12px}}p,li{{max-width:76ch}}li+li{{margin-t
 table{{border-spacing:0;width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}}
 th,td{{padding:9px 13px;white-space:nowrap}}th:first-child,td:first-child{{text-align:left}}thead,tr:nth-child(even){{background:#eeeae1}}
 video{{display:block;width:100%;aspect-ratio:16/9;background:#241e1a;border-radius:12px}}
+video::cue{{font:500 clamp(12px,2vw,21px)/1.25 system-ui,sans-serif;background:rgba(24,23,20,.91);color:white}}
+details{{margin:20px 0}}summary{{cursor:pointer;color:#264f35;font-weight:650}}
+summary:focus-visible{{outline:3px solid #1c759a;outline-offset:5px}}
+.transcript p{{display:grid;grid-template-columns:3.4em 1fr;gap:12px;margin:12px 0}}
+.transcript time{{font-variant-numeric:tabular-nums;color:#635b50}}
 footer{{font-size:15px;padding-bottom:42px}}code{{font-size:.92em}}
 @media(max-width:560px){{body{{font-size:16px}}header div{{gap:8px 13px;font-size:14px}}th,td{{padding:8px}}}}
 </style></head><body>
@@ -188,14 +193,32 @@ def demo(files):
         captions, count = re.subn(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", source)
         require(count == 48 and source.count("-->") == 24, "Expected 24 narration cues")
         files[name + ".srt"] = source
-        files[name + ".vtt"] = "WEBVTT\n\n" + captions
-    files["demo/index.html"] = page("Review an eight-second recording", f"""
+        # The lower strip carries the timestamps and frame numbers. Reserve the
+        # top margin instead. Keep the SRT files compatible with other players.
+        blocks = []
+        for cue in captions.strip().split("\n\n"):
+            number, timing, *lines = cue.splitlines()
+            blocks.append(f"{number}\n{timing} line:0\n{' '.join(lines)}")
+        files[name + ".vtt"] = "WEBVTT\n\n" + "\n\n".join(blocks) + "\n"
+    paragraphs = [[] for _ in range(11)]
+    for cue in files[f"demo/{stem}.en.srt"].strip().split("\n\n"):
+        _, timing, *lines = cue.splitlines()
+        start = 60 * int(timing[3:5]) + int(timing[6:8])
+        paragraphs[start // 8].append(" ".join(lines))
+    require(all(paragraphs), "Each scene needs narration")
+    transcript = "".join(
+        f'<p><time datetime="PT{i*8}S">{i*8//60}:{i*8%60:02}</time><span>{escape(" ".join(p))}</span></p>'
+        for i,p in enumerate(paragraphs))
+    files["demo/index.html"] = page("When does the preview fall behind?", f"""
 <video controls playsinline preload="metadata" src="{stem}.en.mp4" aria-label="88 second FrameCheck demonstration">
 <track kind="captions" srclang="en" label="English" src="{stem}.en.vtt" default>
 <track kind="captions" srclang="ko" label="한국어" src="{stem}.ko.vtt">
 </video>
-<p>Watch the 88-second walkthrough. Compare output 30 with output 31, then
-inspect the same moment under two queue policies.</p>
+<p>Watch the gap reach 450 ms at output #31. Then see how skipping 40 frames
+changes the last image in the preview at the end of this eight-second recording.</p>
+<p><a href="../index.html">Try the same recording</a> · <a href="../loopback/README.html">Inspect all nine runs</a></p>
+<details class="transcript"><summary>Read the 88-second transcript</summary>{transcript}</details>
+<p>English narration generated in ElevenLabs with the creator’s own voice model.</p>
 <p><a href="{stem}.en.mp4">MP4 video</a> ·
 <a href="{stem}.en.srt" download>English captions</a> ·
 <a href="{stem}.ko.srt" download>한국어 자막</a></p>""", "../")

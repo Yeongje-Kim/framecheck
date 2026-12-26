@@ -25,4 +25,4 @@ The separate [playback log experiment](field/README.md) uses data from [Stanford
 
 The review tool uses JavaScript, HTML, CSS, browser media and canvas APIs, Node.js, FFmpeg and ffprobe. The experiments and demo also used Python, OpenCV, NumPy and Pillow. Prior Figma layouts for QNX Rearview, Kiashop, data center commissioning and Kia PV5 informed the interface.
 
-OpenAI Codex assisted with implementation, design, testing, documentation and demo production. ElevenLabs generated the English narration using the voice Don. The matcher uses deterministic image comparisons and runs locally without a hosted model.
+OpenAI Codex assisted with implementation, design, testing, documentation and demo production. ElevenLabs generated the English narration with the project creator’s own voice model. The matcher uses deterministic image comparisons and runs locally without a hosted model.

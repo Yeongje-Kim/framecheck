@@ -1,72 +1,72 @@
 1
-00:00:00,150 --> 00:00:02,100
+00:00:00,150 --> 00:00:01,900
 These cars are still moving.
 
 2
-00:00:02,300 --> 00:00:04,800
+00:00:02,200 --> 00:00:04,500
 But how far behind
 is the live video?
 
 3
-00:00:04,950 --> 00:00:07,400
+00:00:05,050 --> 00:00:07,400
 We added a processing delay
 to find out.
 
 4
-00:00:08,300 --> 00:00:11,650
+00:00:08,300 --> 00:00:11,550
 FrameCheck compares the output
 with earlier source frames.
 
 5
-00:00:11,900 --> 00:00:15,600
+00:00:11,900 --> 00:00:15,100
 Here, even the closest match
 is 9 frames late.
 
 6
-00:00:16,450 --> 00:00:19,050
+00:00:16,450 --> 00:00:18,800
 Output 31 is the first problem.
 
 7
-00:00:19,550 --> 00:00:23,100
+00:00:19,450 --> 00:00:22,950
 Pick a later frame, and you can see
 how far you missed the start.
 
 8
-00:00:24,400 --> 00:00:27,100
+00:00:24,400 --> 00:00:27,150
 Use the suggested frame
 to correct your answer.
 
 9
-00:00:27,600 --> 00:00:31,500
+00:00:27,650 --> 00:00:31,300
 Now compare the same instant
 under two different queue policies.
 
 10
-00:00:32,400 --> 00:00:35,300
+00:00:32,400 --> 00:00:35,050
 Processing every frame
 creates a backlog.
 
 11
-00:00:35,700 --> 00:00:39,250
+00:00:35,700 --> 00:00:39,200
 When the preview ends,
 42 frames are still waiting.
 
 12
-00:00:40,550 --> 00:00:42,150
+00:00:40,550 --> 00:00:42,050
 Keep the same workload.
 
 13
-00:00:42,850 --> 00:00:46,750
+00:00:42,850 --> 00:00:46,900
 This time, whenever the decoder
 is free, take the newest frame.
 
 14
-00:00:48,350 --> 00:00:51,550
+00:00:48,350 --> 00:00:51,400
 Peak delay drops to
 150 milliseconds.
 
 15
-00:00:51,850 --> 00:00:55,650
+00:00:51,850 --> 00:00:55,300
 The tradeoff?
 We skipped 123 frames.
 
@@ -76,40 +76,40 @@ We checked the results against
 independent playback logs.
 
 17
-00:00:59,500 --> 00:01:03,950
+00:00:59,500 --> 00:01:03,350
 All 1,440 decisions agreed
 in this local test.
 
 18
-00:01:04,300 --> 00:01:07,250
+00:01:04,300 --> 00:01:07,050
 We also added known delays
 to public footage.
 
 19
-00:01:07,600 --> 00:01:11,850
+00:01:07,550 --> 00:01:11,400
 We caught 14 of 15 delays
 and left two clips for review.
 
 20
-00:01:12,550 --> 00:01:14,000
+00:01:12,550 --> 00:01:14,050
 On a separate recording,
 
 21
-00:01:14,150 --> 00:01:18,750
+00:01:14,200 --> 00:01:18,800
 heavy compression hid the start
 of a problem for 650 milliseconds.
 
 22
-00:01:20,100 --> 00:01:22,800
+00:01:20,150 --> 00:01:22,850
 Try your own synchronized videos
 in the browser.
 
 23
-00:01:22,900 --> 00:01:25,850
+00:01:22,950 --> 00:01:25,800
 FrameCheck measures how far
 the picture falls behind,
 
 24
-00:01:25,950 --> 00:01:27,900
+00:01:25,900 --> 00:01:27,800
 without uploading your files.
 
