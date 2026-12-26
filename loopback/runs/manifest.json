@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-12-17T23:28:24.702110+00:00",
+  "source": "traffic.mp4",
+  "source_sha256": "9a5f82945ca91841a6a171bb5f5444df8ef41199aa0da70fcf415a4dcc7b0b46",
+  "windows_or_os": "Windows",
+  "os_release": "10",
+  "python": "3.11.2",
+  "cv2": "5.0.0",
+  "numpy": "2.4.6",
+  "clock": "QueryPerformanceCounter()",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "capture_sha256": "263478c3ad2729dfecbce3ff1c23b47c6fa32751c73b24a374e986f6b6a61fe0",
+  "n": 160,
+  "step_ns": 50000000,
+  "center_ns": 25000000,
+  "service_ns": 65000000,
+  "jpeg_quality": 95,
+  "modes": [
+    "idle",
+    "fifo",
+    "latest"
+  ],
+  "repeats": 3,
+  "runs": [
+    {
+      "id": "1-idle",
+      "mode": "idle",
+      "repetition": 1,
+      "sha256": {
+        "events.csv": "fa2dea6909aaf93067e7ac4760314bdcd408976530d4ab5a9fc91bf330bfe240",
+        "out.mp4": "86a9171952d6cf09bfa699216d762a7a3721245407dd3a3d425753d2a7ad8b84",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "e77c5d817923fcebf7fa7689ebcbb13e8afc98df5defda0585ad5ca4c884bee4"
+      }
+    },
+    {
+      "id": "1-fifo",
+      "mode": "fifo",
+      "repetition": 1,
+      "sha256": {
+        "events.csv": "21f401985cd33a2955d7e11a75e3f288c0ea6eca49e614099e2c6f309f3d97fb",
+        "out.mp4": "2e7bad643facb27d1a68cbe081c02cc11eddb34e230b6c8959ed25339b340ada",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "e1bfea795d8566fa84f55e602f12db391d79133475cf45c895c134b45f4538cf"
+      }
+    },
+    {
+      "id": "1-latest",
+      "mode": "latest",
+      "repetition": 1,
+      "sha256": {
+        "events.csv": "9396ef32450775ba23e7942cd6eb90bdcdb50f134260b099d9f71da30d5154c3",
+        "out.mp4": "12c4a1c3288f1814f38fa360f6af2fd26fc0cc91d5a59af0edfdfebdef34b387",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "e0b385695d834831712adfa7283002deefa35433002609d1c7cff77e60f65a85"
+      }
+    },
+    {
+      "id": "2-fifo",
+      "mode": "fifo",
+      "repetition": 2,
+      "sha256": {
+        "events.csv": "e2a11537c3f7ef3db76e3005ac1fa83a39e6c4b2cee3176720cc1017095d7b72",
+        "out.mp4": "909b5a9b66a4aaea8bdc677c6dc72bf3152d3c6eae063866ca377f98d04855cf",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "96b69094149a0882700805298cfe2040099a7e4acb5ff896897cc97a17361cc8"
+      }
+    },
+    {
+      "id": "2-latest",
+      "mode": "latest",
+      "repetition": 2,
+      "sha256": {
+        "events.csv": "59e1e2f09c01446892622dde092c17172b5dc9ae9ae48c5aadb2e129e9467a05",
+        "out.mp4": "9b8943a58f4ffbfe9b829ed858582b97111e5257620f0bc8e276db4802816c62",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "abd38adbece0aaf4027db83ce6b45a66c892b0c9e499a4d43a344343087b6b4c"
+      }
+    },
+    {
+      "id": "2-idle",
+      "mode": "idle",
+      "repetition": 2,
+      "sha256": {
+        "events.csv": "e61b3fa290229f3319df10134defb71fdad7fbbe4392638d2f3db5cd7ac49799",
+        "out.mp4": "86a9171952d6cf09bfa699216d762a7a3721245407dd3a3d425753d2a7ad8b84",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "554875752d8029327c010d956c050c2a047a9f31a1344ef66f58821235c70306"
+      }
+    },
+    {
+      "id": "3-latest",
+      "mode": "latest",
+      "repetition": 3,
+      "sha256": {
+        "events.csv": "8c88799052825504e6f5bd70a2cc9371390a980bc96c1f37811680f5648b7aba",
+        "out.mp4": "94505e094f3821e59ae5324f17ade2625845b139822c1d4940188b18c9014cb0",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "8942f6a16c1424d615a2e3bd7778777089e1336a60849d539daf8b7ad01c7b81"
+      }
+    },
+    {
+      "id": "3-idle",
+      "mode": "idle",
+      "repetition": 3,
+      "sha256": {
+        "events.csv": "f2ea2284b65be6a1470e4bc51b7c38fa48b8056763e0f04912310688c186afbd",
+        "out.mp4": "86a9171952d6cf09bfa699216d762a7a3721245407dd3a3d425753d2a7ad8b84",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "951c12f88759f9f862b35acd8099fc38d0ae49c2a90c6d6941131359e4f5f871"
+      }
+    },
+    {
+      "id": "3-fifo",
+      "mode": "fifo",
+      "repetition": 3,
+      "sha256": {
+        "events.csv": "6352493d778448ef11a31790c5734dc415332500c0e3fdfc00381e315ca4456b",
+        "out.mp4": "4c535818e8e5585ecae0a05b74ff8e31315e9ad361ee580d5c35a52879524ce7",
+        "ref.mp4": "af1f039c698c4dbb55c7d048c153dda5f9a44efdc6110b305a5373f9df267449",
+        "samples.csv": "ccd2641455e9e4fda4904dbee2b9c3c1c32d5b05c630a19b707f493570ccf4b8"
+      }
+    }
+  ]
+}

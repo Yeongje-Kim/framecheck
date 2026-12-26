@@ -1,0 +1,32 @@
+# Built applications and deployment metadata
+/FrameCheck.html
+/FrameCheck-Offline.zip
+/dist/
+/.vercel/
+/.stage-check-*/
+
+# Local studies, response exports and recording workspaces
+/internal/
+/pilot/
+/pilot-v*/
+/trial-pairs*/
+/responses/
+/demo/captures/
+/demo/qa/
+/loopback/new-run*/
+/media/raw/
+/holdout/raw/
+/field/raw/
+FrameCheck-*.json
+FrameCheck-*.csv
+*.partial.mp4
+
+# Local tools and credentials
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

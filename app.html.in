@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>FrameCheck · Video delay review</title>
+<!--STYLES-->
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand">FrameCheck <span data-ko="영상 지연 검토">Video delay review</span></div><nav>
+<a href="demo/FrameCheck-Demo.en.mp4" data-ko="88초 영상">88 s demo</a>
+<a href="#results" data-ko="검증 결과">Validation</a>
+<a href="https://framecheck-genhacks.vercel.app/pilot-v4/Pilot.html" data-ko="새 비교 시험" id="trialLink">New user trial</a>
+<a href="QNX.html" data-ko="QNX 적용 사례">QNX case study</a>
+</nav>
+<button class="plain" id="lang" lang="ko">한국어</button></div></header>
+<main class="wrap">
+<div class="tools">
+<label class="recording"><span data-ko="비교 영상">Recording pair</span><select id="example"></select></label>
+<label><span data-ko="문제 지연 기준">Delay limit</span><select id="cutoff"></select></label>
+<button id="open" class="primary" data-ko="내 영상 두 개 열기">Open my videos</button>
+<div class="exports"><button id="json" data-ko="근거 저장">Save evidence</button><button id="csv" data-ko="표본 CSV">Sample CSV</button></div>
+</div>
+<section id="summary" aria-labelledby="verdict">
+  <div class="finding" role="status" aria-atomic="true">
+    <div class="result"><span id="scope"></span><h1 id="verdict"></h1></div>
+    <div class="where"><span id="whenLabel"></span><strong id="when"></strong></div>
+  </div>
+  <div class="rule"><span id="okRule" class="clear"></span><span id="badRule" class="flag"></span><small data-ko="한 장 간격은 50 ms입니다.">Samples are 50 ms apart.</small></div>
+  <div class="jumps">
+    <button id="before" aria-controls="comparison"></button><button id="jump" aria-controls="comparison"></button>
+    <small id="hint"></small>
+  </div>
+  <div id="warning" hidden><span id="uncertain"></span><button id="early"></button></div>
+</section>
+<div class="work">
+<section class="viewer" aria-label="Comparison" id="comparison">
+<div class="screens">
+<figure><figcaption><b id="refLabel">Source</b><span id="rt"></span></figcaption><video muted playsinline preload="auto" id="ref"></video></figure>
+<figure><figcaption><b data-ko="출력">Output</b><span id="ot"></span></figcaption>
+<div class="output"><video muted playsinline preload="auto" id="out"></video><span id="onVideo" aria-hidden="true" hidden></span></div></figure>
+</div>
+<div id="compact"><span id="compactPlace"></span><strong id="compactAge"></strong><span id="compactWhy"></span></div>
+<section id="onset" aria-labelledby="onsetTitle" hidden>
+  <h2 class="srOnly" id="onsetTitle" data-ko="첫 문제 위치 선택">Choose the first problem output</h2>
+  <button id="useFirst" aria-controls="choice">
+    <b><span data-ko="제안">Use suggested</span> <strong id="proposal"></strong> <span data-ko="선택"></span></b>
+    <small id="proposalTime"></small>
+  </button>
+  <button id="useCurrent" aria-controls="choice">
+    <b><span data-ko="현재 출력">Use current</span> <strong id="viewing"></strong> <span data-ko="선택"></span></b>
+    <small id="viewingDelta"></small>
+  </button>
+  <div id="choice">
+    <div role="status" aria-atomic="true">
+      <b><span data-ko="내가 고른 첫 위치">My selection</span> <strong id="selected"></strong></b>
+      <small id="selectedDelta"></small>
+    </div>
+    <button id="clearChoice" class="plain" data-ko="취소" hidden>Clear</button>
+  </div>
+</section>
+<div class="controls bar">
+<div class="actions"><button id="play" data-ko="느린 재생">Slow replay</button><button id="back" aria-label="Previous sample">−50 ms</button><button id="forward" aria-label="Next sample">+50 ms</button>
+<button id="match" aria-pressed="false" data-ko="출력과 닮은 기준 화면">Show matching source</button></div>
+<span id="position"></span></div>
+<div class="track"><div id="tone" aria-hidden="true"></div><div class="pins"><span id="marker" aria-hidden="true"></span></div><input type="range" id="scrub" aria-label="Sample position" min="0" value="0" step="1"></div>
+<div class="bar counts"><div class="legend"><span class="clear" id="nc"></span><span class="hold" id="nh"></span><span class="flag" id="nf"></span></div><span id="length"></span></div>
+<div id="policy" hidden><p id="queueInfo"></p><div class="actions"><button id="swap"></button><button id="peak"></button></div></div>
+<p id="desc"></p><p class="problem" id="problem" role="alert"></p>
+</section>
+<aside>
+<section class="current">
+<div class="bar"><h2 id="sample"></h2><strong id="state"></strong></div>
+<div id="age"></div><div id="why"></div>
+<p id="relative"></p>
+<div id="detail"></div>
+<div id="logged"></div>
+</section>
+<section class="queue">
+<h2 data-ko="다시 볼 구간">Review intervals</h2><p id="partial"></p>
+<div id="events"></div>
+</section>
+</aside>
+</div>
+<div class="exportsMobile"><button id="jsonMobile" data-ko="근거 저장">Save evidence</button><button id="csvMobile" data-ko="표본 CSV">Sample CSV</button></div>
+<details class="explain"><summary data-ko="측정 방법과 한계">How to interpret these results</summary>
+<p data-ko="처음 문제가 확인된 출력과 직전 출력을 나란히 비교하세요. 미리보기를 누르면 해당 장면으로 이동합니다. 제안 또는 현재 출력을 선택하면 내 첫 위치가 기록됩니다. 다른 장면으로 이동해도 선택은 유지됩니다. 영상이나 기준을 바꾸기 전에 근거 저장이나 표본 CSV를 눌러 선택을 함께 저장하세요. 선택은 자동 판정과 별도로 저장됩니다.">Compare the first confirmed problem with the preceding output. Preview buttons move the viewer. Choose the suggested output or the one in view to mark your own first occurrence. Seeking leaves this mark intact. Export evidence or sample CSV before changing the recording or limit. Your choice is separate from the automatic verdict.</p>
+<p data-ko="표본 간격은 50 ms입니다. 출력 한 장을 같은 시각과 그 이전의 기준 화면 전체와 비교해 비슷한 후보의 최소·최대 지연을 표시합니다. 후보가 모두 선택한 기준 이상이면 문제 지연, 모두 기준 미만이면 허용 범위입니다. 두 범위에 걸치면 판단을 보류합니다. 이 기준은 영상 검토용 설정입니다. 후보 범위는 통계적 신뢰구간이 아닙니다.">Every 50 ms we compare the output with all source samples up to that moment. The displayed range covers plausible matches. All matches must reach the selected limit to count as a problem. All must fall below it to be acceptable. A range across the limit stays unresolved. These ranges are heuristic, with no statistical confidence guarantee.</p>
+<p data-ko="정지, 반복, 자르기, 화면 이동, 압축과 시계 차이로 오판할 수 있습니다. 구간 사이 장애나 절대 전송 지연, 실제 모니터 응답시간은 측정하지 않습니다. 보류는 원본 시각 기록을 확인하세요.">Still or repeating scenes, crops, camera shifts, compression and clock errors can fool the matcher. Check unresolved samples against capture logs. Short events between samples, absolute network latency and physical display response are outside this test.</p>
+<p id="provenance"></p>
+<button id="recheck" data-ko="브라우저에서 영상 다시 분석">Recheck video in this browser</button>
+</details>
+<section id="results">
+<h2 data-ko="검증 결과">Validation</h2>
+<div class="evidence">
+<section><h3 data-ko="실사 영상에 넣은 장애">Controlled faults on real footage</h3>
+<p data-ko="실사 3개에 동일한 8개 조건을 적용했습니다. 아래 표는 450 ms 기준으로 고정돼 있습니다. 일시정지 감지와 지연 검출은 다른 문제입니다.">Three recordings each went through the same eight conditions. The table stays at 450 ms. Freeze detection and delay detection answer different questions.</p>
+<div class="table"><table><thead><tr><th data-ko="방식">Method</th><th data-ko="검출 / 15">Found / 15</th><th data-ko="오탐">False flags</th><th data-ko="보류">Held</th><th data-ko="시작 일치">Exact start</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="workload"></p>
+<p data-ko="따로 보관한 4번째 영상에서 지연 5건을 검출하고 기준 미만 3건 중 2건을 보류했습니다. 강한 압축 조건에서는 첫 검출이 650 ms 늦었습니다.">On a fourth recording held out for confirmation, all five delays were flagged. Two of three below-limit clips were unresolved. With heavy compression the first flag was 650 ms late.</p>
+<a href="holdout/README.md" data-ko="간헐천 영상 재검증">Iceland holdout</a> · <a href="loopback/README.md" data-ko="로컬 전송 9회 실측">Nine TCP runs</a></section>
+<section><h3 data-ko="실측과 적용 사례">Recorded evidence</h3>
+<p id="localSummary"></p>
+<button id="compare" data-ko="같은 부하의 두 방식 비교">Compare queue policies</button>
+<p data-ko="별도 재생 로그 시험에서 1,248개 중 22개 기록에 재버퍼링이 있었습니다. 13개만 검토하면 저버퍼 순위로 13개, 최장 보고 간격 순위로 5개를 찾았습니다. 이 실험은 로그 선별 성능만 측정합니다.">In a separate log test, 22 of 1,248 playback traces contained interruptions. With 13 review slots, ranking low-buffer counts found 13, versus five by longest reporting gap. This measures log triage only.</p>
+<a href="field/README.md" data-ko="재생 기록 분석">Playback study</a> · <a href="QNX.html" data-ko="QNX 후방 카메라 사례">QNX rear-camera case</a>
+</section>
+</div>
+<details><summary data-ko="실사 영상 출처 및 재현 자료">Video credits and reproducibility</summary><div id="credits"></div>
+<p><a href="benchmark.json">benchmark.json</a> · <a href="README.md" data-ko="영문 재현 안내">Run instructions</a></p></details>
+</section>
+</main>
+<dialog id="modal"><div class="bar"><h2 data-ko="동기화된 영상 열기">Open synchronized videos</h2><button id="close" data-ko="닫기">Close</button></div>
+<p data-ko="각 30초 이하로 시작점, 길이, 화면 비율을 맞추세요. H.264 MP4 권장. 이 탭에서만 처리하며 업로드하지 않습니다.">Use matching start times, durations and aspect ratios. Up to 30 seconds per file. H.264 MP4 recommended. Files stay in this tab.</p>
+<form id="form">
+<label><span data-ko="기준 영상 파일">Reference file</span><input id="inputA" type="file" accept="video/*" required></label>
+<label><span data-ko="출력 영상 파일">Output file</span><input id="inputB" type="file" accept="video/*" required></label>
+<label class="check"><input type="checkbox" required id="align"><span data-ko="두 영상은 동일한 시계와 재생 속도, 같은 구도를 쓰며 시작 전 대기하던 출력 프레임은 없습니다.">I verified a shared clock, playback speed and framing, with no backlog before recording.</span></label>
+<p data-ko="브라우저에서 50 ms 간격으로 탐색한 추정치입니다. 정확한 재현이 필요하면 FFmpeg용 명령줄 도구를 사용하세요.">The browser estimates delay using 50 ms seeks. For reproducible sampling use the FFmpeg command line tool.</p>
+<button class="primary" id="run" data-ko="영상 분석">Analyze pair</button>
+</form>
+<p id="progress" role="status"></p>
+<progress id="meter" max="1" value="0" hidden></progress>
+</dialog>
+<!--DATA-->
+<script>/*CORE*/</script>
+<script>/*REVIEW*/</script>
+<script>/*CLIENT*/</script>
+</body></html>

@@ -1,0 +1,85 @@
+{
+  "id": "2-idle",
+  "mode": "idle",
+  "repetition": 2,
+  "packets": 160,
+  "received": 160,
+  "decoded": 160,
+  "skippedBeforeDecode": 0,
+  "deliveredAfterWindow": 0,
+  "distinctSampled": 160,
+  "sourceSchedulingErrorMs": {
+    "median": 0.645,
+    "p95": 2.8413,
+    "max": 15.2614
+  },
+  "socketToReceiveMs": {
+    "median": 0.2846,
+    "p95": 0.9752,
+    "max": 1.2543
+  },
+  "extraWaitMs": {
+    "median": 0.0006,
+    "p95": 0.0031,
+    "max": 0.0056
+  },
+  "pipelineMs": {
+    "median": 1.5243,
+    "p95": 7.1186,
+    "max": 10.5999
+  },
+  "ptsGapMs": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "visibleAgeMs": {
+    "median": 24.355,
+    "p95": 24.8277,
+    "max": 24.8786
+  },
+  "ptsVsPostingGapErrorMs": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "prediction": {
+    "status": "clear",
+    "first": null,
+    "firstHold": null,
+    "counts": {
+      "flag": 0,
+      "hold": 0,
+      "clear": 160
+    },
+    "ptsOutsideBounds": 0,
+    "noBounds": 0
+  },
+  "vsFrameGap": {
+    "positive": 0,
+    "first": null,
+    "firstErrorMs": null,
+    "falseClear": 0,
+    "falseFlag": 0,
+    "positiveHeld": 0,
+    "negativeHeld": 0
+  },
+  "vsVisibleAge": {
+    "positive": 0,
+    "first": null,
+    "firstErrorMs": null,
+    "falseClear": 0,
+    "falseFlag": 0,
+    "positiveHeld": 0,
+    "negativeHeld": 0
+  },
+  "vsPipelineAtSample": {
+    "positive": 0,
+    "first": null,
+    "firstErrorMs": null,
+    "falseClear": 0,
+    "falseFlag": 0,
+    "positiveHeld": 0,
+    "negativeHeld": 0
+  }
+}

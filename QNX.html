@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>QNX rear-camera case study · FrameCheck</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7f2;color:#241e1a;font:17px/1.6 system-ui,sans-serif}
+header{background:white}header div,main,footer{width:min(92%,950px);margin:auto}
+header div,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:15px 0}
+header a:first-child{font-size:23px;letter-spacing:-.04em;font-weight:750;margin-right:auto;color:#241e1a;text-decoration:none}
+a{color:#264f35;text-underline-offset:.2em;font-weight:600}a:hover{color:#8d351f}a:focus-visible{outline:3px solid #1c759a;outline-offset:4px}
+h1,h2{letter-spacing:-.035em;line-height:1.16}h1{font-size:clamp(28px,4vw,44px);margin:0 0 23px}h2{font-size:23px;margin:32px 0 8px}
+main{padding:clamp(24px,5vw,56px) 0 12px}p,li{max-width:76ch}li+li{margin-top:10px}
+.scroll,pre{background:white;overflow:auto;border-radius:12px;margin:22px 0}pre{padding:16px;font-size:14px}
+table{border-spacing:0;width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead,tr:nth-child(even){background:#eeeae1}
+video{display:block;width:100%;aspect-ratio:16/9;background:#241e1a;border-radius:12px}
+footer{font-size:15px;padding-bottom:42px}code{font-size:.92em}
+@media(max-width:560px){body{font-size:16px}header div{gap:8px 13px;font-size:14px}th,td{padding:8px}}
+</style></head><body>
+<header><div><a href="FrameCheck.html">FrameCheck</a><a href="demo/FrameCheck-Demo.en.mp4">Watch demo</a>
+<a href="README.md">Guide</a></div></header>
+<main><h1>QNX rear-camera case study</h1>
+<p>A moving rear-camera image can still show an earlier moment. A reviewer needs
+to know when it fell behind and whether a warning was visible at that time.</p>
+<h2>What the replay showed</h2>
+<p>The original QNX 8.0 virtual replay recorded frame identifiers, timestamps
+and the warning state across 432 runs. At a 450 ms review limit, one sample
+in run 005 showed a gap of 464 ms. The warning appeared at the next sample.
+Looking at the whole run alone would hide this interval.</p>
+<h2>How it informed FrameCheck</h2>
+<p>FrameCheck uses two synchronized recordings to locate the first confirmed delay
+and show the preceding output alongside it. Use the original system logs to check warning
+timing and uncertain matches. The QNX replay and the two-video experiments are separate.
+The limit is configurable and these results do not establish vehicle safety or physical display latency.</p>
+<p><a href="loopback/README.md">See how two recordings compare with a separate frame log</a></p></main>
+<footer><a href="FrameCheck.html">Open video review</a>
+<a href="FrameCheck.html#results">Validation</a><a href="https://github.com/Yeongje-Kim/framecheck">Source code</a></footer></body></html>

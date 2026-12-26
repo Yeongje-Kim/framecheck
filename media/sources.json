@@ -1,0 +1,38 @@
+[
+  {
+    "id": "traffic",
+    "title": "Munich rush hour",
+    "source": "https://commons.wikimedia.org/wiki/File:Video_Codec_Test_rush_hour_1080p25.y4m.webm",
+    "author": "Taurus Media Technik",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Video_Codec_Test_rush_hour_1080p25.y4m.webm",
+    "sha256": "bb587147edb58630b0025b1e86cc2bdfe85fc7caf1f2c8f179e4226749963e76",
+    "clipSha256": "9a5f82945ca91841a6a171bb5f5444df8ef41199aa0da70fcf415a4dcc7b0b46",
+    "start": 1
+  },
+  {
+    "id": "birds",
+    "title": "Northern mockingbirds",
+    "source": "https://commons.wikimedia.org/wiki/File:NOMO_feeding.webm",
+    "author": "auburn",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/NOMO_feeding.webm",
+    "sha256": "e7a3996b4c3b7d83f00854851d6c82013ac5ee51a97d22afba25459181ec2f83",
+    "clipSha256": "9491d1b48cbc9157ed8c98b5f39665e391933563f44abc9aae809c161f5ce287",
+    "start": 1
+  },
+  {
+    "id": "boat",
+    "title": "Speedboat from above",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_Shot_Of_Sea_With_Speedboat.webm",
+    "author": "bellergy",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aerial_Shot_Of_Sea_With_Speedboat.webm",
+    "sha256": "54ae5e5fc70a655c78605ff5e4d3570dc16f136af60baaa6d64a78733b36cacb",
+    "clipSha256": "b50ddef5695da81380a07c540a0d5f1846a479a861447181d66c9e94233b57da",
+    "start": 1
+  }
+]

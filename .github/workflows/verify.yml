@@ -1,0 +1,36 @@
+name: Verify FrameCheck
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify three reference videos
+        run: python -B media/fixtures.py
+      - name: Check matching, thresholds and onset selection
+        run: node --test test.cjs review-ui.test.cjs threshold.test.cjs onset.test.cjs
+      - name: Check playback logs
+        run: python -B -m unittest discover -s field -p test_puffer.py
+      - name: Build offline and hosted versions
+        run: |
+          node build.cjs
+          python -B web-build.py
+          python -B offline.py

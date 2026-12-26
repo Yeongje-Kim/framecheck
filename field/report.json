@@ -1,0 +1,416 @@
+{
+  "development": {
+    "source": "https://storage.googleapis.com/puffer-data-release/2019-11-04T11_2019-11-05T11/client_buffer_2019-11-04T11_2019-11-05T11.csv",
+    "prefix_bytes": 8388608,
+    "sha256": "2d89fa019c6c18071218d868a85421fcc884d1385bf92c0f5bc6224c82195ebb",
+    "rows": 1448719,
+    "events_all": {
+      "init": 1392,
+      "startup": 1368,
+      "timer": 1445831,
+      "rebuffer": 65,
+      "play": 63
+    },
+    "stream_fragments": 1397,
+    "excluded": {
+      "missing_or_multiple_startup": 29,
+      "insufficient_timers": 12
+    },
+    "eligible": 1356,
+    "eligible_events": {
+      "rebuffer": 65,
+      "completed": 63,
+      "completed_450ms": 49,
+      "unpaired_or_invalid": 2,
+      "orphan_play": 0
+    },
+    "target_streams": {
+      "any_rebuffer": 14,
+      "completed_450ms": 12
+    },
+    "review_budget": 14,
+    "queues": {
+      "low_buffer": {
+        "reviewed": 13,
+        "any_rebuffer": {
+          "hits": 13,
+          "missed": 1,
+          "other_reviewed": 0
+        },
+        "completed_450ms": {
+          "hits": 12,
+          "missed": 0,
+          "other_reviewed": 1
+        }
+      },
+      "longest_gap": {
+        "reviewed": 14,
+        "any_rebuffer": {
+          "hits": 4,
+          "missed": 10,
+          "other_reviewed": 10
+        },
+        "completed_450ms": {
+          "hits": 4,
+          "missed": 8,
+          "other_reviewed": 10
+        }
+      },
+      "most_timers": {
+        "reviewed": 14,
+        "any_rebuffer": {
+          "hits": 1,
+          "missed": 13,
+          "other_reviewed": 13
+        },
+        "completed_450ms": {
+          "hits": 1,
+          "missed": 11,
+          "other_reviewed": 13
+        }
+      }
+    },
+    "unbudgeted_low_buffer": {
+      "reviewed": 13,
+      "any_rebuffer": {
+        "hits": 13,
+        "missed": 1,
+        "other_reviewed": 0,
+        "other_unreviewed": 1342
+      },
+      "completed_450ms": {
+        "hits": 12,
+        "missed": 0,
+        "other_reviewed": 1,
+        "other_unreviewed": 1343
+      }
+    },
+    "first_low_within_500ms_of_first_rebuffer": 12,
+    "queue_audit": [
+      {
+        "rank": 1,
+        "stream_ordinal": 863,
+        "low_samples": 252,
+        "timers": 6917,
+        "first_low_from_startup_ms": 973126,
+        "rebuffer_markers": 15,
+        "pairs_ge450ms": 13
+      },
+      {
+        "rank": 2,
+        "stream_ordinal": 990,
+        "low_samples": 225,
+        "timers": 14972,
+        "first_low_from_startup_ms": 3539612,
+        "rebuffer_markers": 12,
+        "pairs_ge450ms": 11
+      },
+      {
+        "rank": 3,
+        "stream_ordinal": 470,
+        "low_samples": 207,
+        "timers": 13282,
+        "first_low_from_startup_ms": 3171271,
+        "rebuffer_markers": 14,
+        "pairs_ge450ms": 8
+      },
+      {
+        "rank": 4,
+        "stream_ordinal": 1176,
+        "low_samples": 89,
+        "timers": 8798,
+        "first_low_from_startup_ms": 800316,
+        "rebuffer_markers": 4,
+        "pairs_ge450ms": 2
+      },
+      {
+        "rank": 5,
+        "stream_ordinal": 1245,
+        "low_samples": 79,
+        "timers": 1606,
+        "first_low_from_startup_ms": 188738,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 6,
+        "stream_ordinal": 390,
+        "low_samples": 78,
+        "timers": 2801,
+        "first_low_from_startup_ms": 298152,
+        "rebuffer_markers": 8,
+        "pairs_ge450ms": 7
+      },
+      {
+        "rank": 7,
+        "stream_ordinal": 1195,
+        "low_samples": 56,
+        "timers": 2702,
+        "first_low_from_startup_ms": 761772,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 8,
+        "stream_ordinal": 411,
+        "low_samples": 40,
+        "timers": 6025,
+        "first_low_from_startup_ms": 583320,
+        "rebuffer_markers": 3,
+        "pairs_ge450ms": 2
+      },
+      {
+        "rank": 9,
+        "stream_ordinal": 892,
+        "low_samples": 13,
+        "timers": 675,
+        "first_low_from_startup_ms": 38478,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 10,
+        "stream_ordinal": 840,
+        "low_samples": 5,
+        "timers": 34767,
+        "first_low_from_startup_ms": 8131575,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 11,
+        "stream_ordinal": 985,
+        "low_samples": 4,
+        "timers": 172,
+        "first_low_from_startup_ms": 2567,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 12,
+        "stream_ordinal": 1146,
+        "low_samples": 4,
+        "timers": 7162,
+        "first_low_from_startup_ms": 2888992,
+        "rebuffer_markers": 2,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 13,
+        "stream_ordinal": 1202,
+        "low_samples": 1,
+        "timers": 14,
+        "first_low_from_startup_ms": 2268,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 0
+      }
+    ]
+  },
+  "holdout": {
+    "source": "https://storage.googleapis.com/puffer-data-release/2020-04-11T11_2020-04-12T11/client_buffer_2020-04-11T11_2020-04-12T11.csv",
+    "prefix_bytes": 8388608,
+    "sha256": "d4facb079e55e6ac2b1c18bd2d27a86816ab97e8d032efd51b0998fda1a3ddf5",
+    "rows": 1407174,
+    "events_all": {
+      "init": 1275,
+      "startup": 1258,
+      "timer": 1404291,
+      "rebuffer": 178,
+      "play": 172
+    },
+    "stream_fragments": 1279,
+    "excluded": {
+      "insufficient_timers": 10,
+      "missing_or_multiple_startup": 21
+    },
+    "eligible": 1248,
+    "eligible_events": {
+      "rebuffer": 178,
+      "completed": 172,
+      "completed_450ms": 140,
+      "unpaired_or_invalid": 6,
+      "orphan_play": 0
+    },
+    "target_streams": {
+      "any_rebuffer": 22,
+      "completed_450ms": 17
+    },
+    "review_budget": 13,
+    "queues": {
+      "low_buffer": {
+        "reviewed": 13,
+        "any_rebuffer": {
+          "hits": 13,
+          "missed": 9,
+          "other_reviewed": 0
+        },
+        "completed_450ms": {
+          "hits": 11,
+          "missed": 6,
+          "other_reviewed": 2
+        }
+      },
+      "longest_gap": {
+        "reviewed": 13,
+        "any_rebuffer": {
+          "hits": 5,
+          "missed": 17,
+          "other_reviewed": 8
+        },
+        "completed_450ms": {
+          "hits": 4,
+          "missed": 13,
+          "other_reviewed": 9
+        }
+      },
+      "most_timers": {
+        "reviewed": 13,
+        "any_rebuffer": {
+          "hits": 4,
+          "missed": 18,
+          "other_reviewed": 9
+        },
+        "completed_450ms": {
+          "hits": 2,
+          "missed": 15,
+          "other_reviewed": 11
+        }
+      }
+    },
+    "unbudgeted_low_buffer": {
+      "reviewed": 22,
+      "any_rebuffer": {
+        "hits": 22,
+        "missed": 0,
+        "other_reviewed": 0,
+        "other_unreviewed": 1226
+      },
+      "completed_450ms": {
+        "hits": 17,
+        "missed": 0,
+        "other_reviewed": 5,
+        "other_unreviewed": 1226
+      }
+    },
+    "first_low_within_500ms_of_first_rebuffer": 20,
+    "queue_audit": [
+      {
+        "rank": 1,
+        "stream_ordinal": 956,
+        "low_samples": 860,
+        "timers": 36219,
+        "first_low_from_startup_ms": 955559,
+        "rebuffer_markers": 74,
+        "pairs_ge450ms": 62
+      },
+      {
+        "rank": 2,
+        "stream_ordinal": 193,
+        "low_samples": 421,
+        "timers": 1316,
+        "first_low_from_startup_ms": 44502,
+        "rebuffer_markers": 26,
+        "pairs_ge450ms": 19
+      },
+      {
+        "rank": 3,
+        "stream_ordinal": 507,
+        "low_samples": 272,
+        "timers": 515,
+        "first_low_from_startup_ms": 15200,
+        "rebuffer_markers": 20,
+        "pairs_ge450ms": 17
+      },
+      {
+        "rank": 4,
+        "stream_ordinal": 256,
+        "low_samples": 138,
+        "timers": 237,
+        "first_low_from_startup_ms": 2329,
+        "rebuffer_markers": 12,
+        "pairs_ge450ms": 10
+      },
+      {
+        "rank": 5,
+        "stream_ordinal": 930,
+        "low_samples": 73,
+        "timers": 49543,
+        "first_low_from_startup_ms": 1597764,
+        "rebuffer_markers": 6,
+        "pairs_ge450ms": 6
+      },
+      {
+        "rank": 6,
+        "stream_ordinal": 650,
+        "low_samples": 69,
+        "timers": 43996,
+        "first_low_from_startup_ms": 10982229,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 0
+      },
+      {
+        "rank": 7,
+        "stream_ordinal": 964,
+        "low_samples": 69,
+        "timers": 43445,
+        "first_low_from_startup_ms": 10844312,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 0
+      },
+      {
+        "rank": 8,
+        "stream_ordinal": 505,
+        "low_samples": 67,
+        "timers": 137,
+        "first_low_from_startup_ms": 1924,
+        "rebuffer_markers": 6,
+        "pairs_ge450ms": 6
+      },
+      {
+        "rank": 9,
+        "stream_ordinal": 286,
+        "low_samples": 56,
+        "timers": 241,
+        "first_low_from_startup_ms": 44548,
+        "rebuffer_markers": 3,
+        "pairs_ge450ms": 1
+      },
+      {
+        "rank": 10,
+        "stream_ordinal": 872,
+        "low_samples": 40,
+        "timers": 10375,
+        "first_low_from_startup_ms": 245526,
+        "rebuffer_markers": 3,
+        "pairs_ge450ms": 3
+      },
+      {
+        "rank": 11,
+        "stream_ordinal": 573,
+        "low_samples": 25,
+        "timers": 6590,
+        "first_low_from_startup_ms": 954360,
+        "rebuffer_markers": 2,
+        "pairs_ge450ms": 2
+      },
+      {
+        "rank": 12,
+        "stream_ordinal": 744,
+        "low_samples": 22,
+        "timers": 1212,
+        "first_low_from_startup_ms": 179973,
+        "rebuffer_markers": 6,
+        "pairs_ge450ms": 3
+      },
+      {
+        "rank": 13,
+        "stream_ordinal": 922,
+        "low_samples": 21,
+        "timers": 6684,
+        "first_low_from_startup_ms": 1346905,
+        "rebuffer_markers": 1,
+        "pairs_ge450ms": 1
+      }
+    ]
+  }
+}

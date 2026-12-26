@@ -1,0 +1,1018 @@
+{
+  "version": "1.0",
+  "engineHash": "df66ceb0fbc523793b052d9a16c123c2daa607cba7c16b7e9f0e5dc650c6f583",
+  "cutoff": 450,
+  "caseCount": 24,
+  "sampleCount": 3840,
+  "summary": {
+    "bounds": {
+      "tp": 14,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "holdPositive": 1,
+      "holdNegative": 1,
+      "exact": 12,
+      "samples": {
+        "tp": 304,
+        "fp": 0,
+        "tn": 3410,
+        "fn": 0,
+        "holdPositive": 47,
+        "holdNegative": 79
+      },
+      "review": 430,
+      "included": 351,
+      "positives": 351
+    },
+    "nearest": {
+      "tp": 15,
+      "fp": 1,
+      "tn": 8,
+      "fn": 0,
+      "holdPositive": 0,
+      "holdNegative": 0,
+      "exact": 15,
+      "samples": {
+        "tp": 351,
+        "fp": 1,
+        "tn": 3488,
+        "fn": 0,
+        "holdPositive": 0,
+        "holdNegative": 0
+      },
+      "review": 352,
+      "included": 351,
+      "positives": 351
+    },
+    "freeze": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 9,
+      "fn": 12,
+      "holdPositive": 0,
+      "holdNegative": 0,
+      "exact": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "traffic-freeze",
+      "expected": 50,
+      "bounds": {
+        "status": "flag",
+        "first": 50,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 50,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "flag",
+        "first": 50,
+        "exact": true,
+        "outcome": "tp"
+      }
+    },
+    {
+      "id": "traffic-clean",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "traffic-moving",
+      "expected": 42,
+      "bounds": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "traffic-brief",
+      "expected": 42,
+      "bounds": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "traffic-boundary",
+      "expected": 42,
+      "bounds": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "traffic-below",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "traffic-short",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "traffic-lossy",
+      "expected": 42,
+      "bounds": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 42,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "boat-freeze",
+      "expected": 84,
+      "bounds": {
+        "status": "flag",
+        "first": 84,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 84,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "flag",
+        "first": 89,
+        "exact": false,
+        "outcome": "tp"
+      }
+    },
+    {
+      "id": "boat-clean",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "boat-moving",
+      "expected": 76,
+      "bounds": {
+        "status": "flag",
+        "first": 76,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 76,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "boat-brief",
+      "expected": 76,
+      "bounds": {
+        "status": "hold",
+        "first": null,
+        "exact": false,
+        "outcome": "holdPositive",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 1,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 76,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "boat-boundary",
+      "expected": 76,
+      "bounds": {
+        "status": "flag",
+        "first": 78,
+        "exact": false,
+        "outcome": "tp",
+        "samples": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 26,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 76,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "boat-below",
+      "expected": null,
+      "bounds": {
+        "status": "hold",
+        "first": null,
+        "exact": false,
+        "outcome": "holdNegative",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 133,
+          "holdPositive": 0,
+          "holdNegative": 27
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 95,
+        "exact": false,
+        "outcome": "fp",
+        "samples": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "boat-short",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "boat-lossy",
+      "expected": 76,
+      "bounds": {
+        "status": "flag",
+        "first": 96,
+        "exact": false,
+        "outcome": "tp",
+        "samples": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "tn": 72,
+          "holdPositive": 20,
+          "holdNegative": 52
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 76,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "birds-freeze",
+      "expected": 67,
+      "bounds": {
+        "status": "flag",
+        "first": 67,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 67,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 152,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "flag",
+        "first": 68,
+        "exact": false,
+        "outcome": "tp"
+      }
+    },
+    {
+      "id": "birds-clean",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "birds-moving",
+      "expected": 59,
+      "bounds": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "birds-brief",
+      "expected": 59,
+      "bounds": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 159,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "birds-boundary",
+      "expected": 59,
+      "bounds": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    },
+    {
+      "id": "birds-below",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "birds-short",
+      "expected": null,
+      "bounds": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn",
+        "samples": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 160,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "tn"
+      }
+    },
+    {
+      "id": "birds-lossy",
+      "expected": 59,
+      "bounds": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "nearest": {
+        "status": "flag",
+        "first": 59,
+        "exact": true,
+        "outcome": "tp",
+        "samples": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "tn": 124,
+          "holdPositive": 0,
+          "holdNegative": 0
+        }
+      },
+      "freeze": {
+        "status": "clear",
+        "first": null,
+        "exact": false,
+        "outcome": "fn"
+      }
+    }
+  ],
+  "stress": [
+    {
+      "id": "static",
+      "status": "hold",
+      "counts": {
+        "flag": 0,
+        "hold": 115,
+        "clear": 45
+      },
+      "first": null,
+      "firstHold": 9
+    },
+    {
+      "id": "shift",
+      "status": "hold",
+      "counts": {
+        "flag": 0,
+        "hold": 160,
+        "clear": 0
+      },
+      "first": null,
+      "firstHold": 0
+    },
+    {
+      "id": "future",
+      "status": "hold",
+      "counts": {
+        "flag": 0,
+        "hold": 159,
+        "clear": 1
+      },
+      "first": null,
+      "firstHold": 0
+    },
+    {
+      "id": "other",
+      "status": "hold",
+      "counts": {
+        "flag": 0,
+        "hold": 160,
+        "clear": 0
+      },
+      "first": null,
+      "firstHold": 0
+    }
+  ]
+}

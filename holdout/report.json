@@ -1,0 +1,289 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Geisir.webm",
+  "author": "Vicartb",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Geisir.webm",
+  "sourceSha256": "06246a7951cb265d08144bfc071d3f019b7f73cea00a3ca5a74d610823c48fa8",
+  "commonsSha1": "56c8fe44e1782f53cf9fd74e8efc8ad6798d9cf2",
+  "referenceSha256": "4b6b0021aaef36a04336c47bb947c56d8ab51741757828903553bc7176dc077b",
+  "planSha256": "15a58151b8d7be8d98bae3baf74274914c8606b22631bce77b1c2ad0839f9b7d",
+  "detectorSha256": {
+    "engine.js": "64ab74bd0bb82ad4d2f9e5e23673949c0760cb0b53e9e7583222169e32a0f870",
+    "check.cjs": "dbdf15d91df7ad189ba280b077b99bf4e779875068355c213e62c26245806642",
+    "before-color-fix.cjs": "310ad9230f30cf1b2d5ba75447f06126527434c668bb8f7f69f3d587f2c9728c"
+  },
+  "summary": {
+    "initial": {
+      "clips": {
+        "positive_flag": 5,
+        "positive_hold": 0,
+        "positive_clear": 0,
+        "negative_flag": 0,
+        "negative_hold": 2,
+        "negative_clear": 1
+      },
+      "first_exact": 4,
+      "samples": {
+        "positive_flag": 104,
+        "positive_hold": 13,
+        "positive_clear": 0,
+        "negative_flag": 0,
+        "negative_hold": 28,
+        "negative_clear": 1135
+      }
+    },
+    "current": {
+      "clips": {
+        "positive_flag": 5,
+        "positive_hold": 0,
+        "positive_clear": 0,
+        "negative_flag": 0,
+        "negative_hold": 2,
+        "negative_clear": 1
+      },
+      "first_exact": 4,
+      "samples": {
+        "positive_flag": 104,
+        "positive_hold": 13,
+        "positive_clear": 0,
+        "negative_flag": 0,
+        "negative_hold": 28,
+        "negative_clear": 1135
+      }
+    }
+  },
+  "cases": [
+    {
+      "kind": "clean",
+      "sha256": "51b075fe75c7b3ee37e094b5f70549f6a35f619aaf7cd6fc238bb7fbee690fde",
+      "target": "clear",
+      "first": null,
+      "positives": 0,
+      "initial": {
+        "status": "clear",
+        "first": null,
+        "samples": {
+          "negative_clear": 160
+        }
+      },
+      "current": {
+        "status": "clear",
+        "first": null,
+        "samples": {
+          "negative_clear": 160
+        }
+      }
+    },
+    {
+      "kind": "short",
+      "sha256": "732a5843a2919327ffa2dd3e6ddff8997f4a2d7fb4eb3017c347cd9651aa542c",
+      "target": "clear",
+      "first": null,
+      "positives": 0,
+      "initial": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "negative_clear": 147,
+          "negative_hold": 13
+        }
+      },
+      "current": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "negative_clear": 147,
+          "negative_hold": 13
+        }
+      }
+    },
+    {
+      "kind": "below",
+      "sha256": "faa73f7b2a1fc51ed5a11de4f556e035ad5f49ed02031287be943b15cd59b585",
+      "target": "clear",
+      "first": null,
+      "positives": 0,
+      "initial": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "negative_clear": 158,
+          "negative_hold": 2
+        }
+      },
+      "current": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "negative_clear": 158,
+          "negative_hold": 2
+        }
+      }
+    },
+    {
+      "kind": "boundary",
+      "sha256": "eb9d55f35ce1dd627fd18581221e4a56aaed8b5d544f7335c9baffd8d9d38f36",
+      "target": "flag",
+      "first": 51,
+      "positives": 36,
+      "initial": {
+        "status": "flag",
+        "first": 51,
+        "samples": {
+          "negative_clear": 124,
+          "positive_flag": 36
+        }
+      },
+      "current": {
+        "status": "flag",
+        "first": 51,
+        "samples": {
+          "negative_clear": 124,
+          "positive_flag": 36
+        }
+      }
+    },
+    {
+      "kind": "moving",
+      "sha256": "9d40617faf994df121c8fdea208133759e648ab2fe5ccab986f62e3903febd6a",
+      "target": "flag",
+      "first": 104,
+      "positives": 36,
+      "initial": {
+        "status": "flag",
+        "first": 104,
+        "samples": {
+          "negative_clear": 124,
+          "positive_flag": 36
+        }
+      },
+      "current": {
+        "status": "flag",
+        "first": 104,
+        "samples": {
+          "negative_clear": 124,
+          "positive_flag": 36
+        }
+      }
+    },
+    {
+      "kind": "freeze",
+      "sha256": "645e133b8237f3c399d8a750ffd6c0182ca9a964764bf7f0fc33b1ffa1e303e7",
+      "target": "flag",
+      "first": 76,
+      "positives": 8,
+      "initial": {
+        "status": "flag",
+        "first": 76,
+        "samples": {
+          "negative_clear": 152,
+          "positive_flag": 8
+        }
+      },
+      "current": {
+        "status": "flag",
+        "first": 76,
+        "samples": {
+          "negative_clear": 152,
+          "positive_flag": 8
+        }
+      }
+    },
+    {
+      "kind": "brief",
+      "sha256": "59b2a67835f4799269eb2fa9dafb41d79c79529975c2dca3e05b7aa20ecd615b",
+      "target": "flag",
+      "first": 119,
+      "positives": 1,
+      "initial": {
+        "status": "flag",
+        "first": 119,
+        "samples": {
+          "negative_clear": 159,
+          "positive_flag": 1
+        }
+      },
+      "current": {
+        "status": "flag",
+        "first": 119,
+        "samples": {
+          "negative_clear": 159,
+          "positive_flag": 1
+        }
+      }
+    },
+    {
+      "kind": "lossy",
+      "sha256": "c6682c3ea0eb12e15a8a3b97787445b06d40c4fb232ab16b0e037ff8f3f3b4b0",
+      "target": "flag",
+      "first": 37,
+      "positives": 36,
+      "initial": {
+        "status": "flag",
+        "first": 50,
+        "samples": {
+          "negative_clear": 111,
+          "negative_hold": 13,
+          "positive_hold": 13,
+          "positive_flag": 23
+        }
+      },
+      "current": {
+        "status": "flag",
+        "first": 50,
+        "samples": {
+          "negative_clear": 111,
+          "negative_hold": 13,
+          "positive_hold": 13,
+          "positive_flag": 23
+        }
+      }
+    }
+  ],
+  "misaligned": [
+    {
+      "kind": "shift",
+      "sha256": "6b7c9554d140ef294c22b61557f189e95945a5402c8048fc9949acb14554b225",
+      "target": "hold",
+      "first": 47,
+      "positives": 36,
+      "initial": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "hold": 160
+        }
+      },
+      "current": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "hold": 160
+        }
+      }
+    },
+    {
+      "kind": "future",
+      "sha256": "39b39ca02da64bad5cedc4efeaf108d4208d08bc9988020dabc95e181cb8b476",
+      "target": "hold",
+      "first": null,
+      "positives": 0,
+      "initial": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "hold": 149,
+          "clear": 11
+        }
+      },
+      "current": {
+        "status": "hold",
+        "first": null,
+        "samples": {
+          "hold": 149,
+          "clear": 11
+        }
+      }
+    }
+  ]
+}
