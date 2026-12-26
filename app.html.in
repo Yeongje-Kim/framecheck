@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="wrap bar"><div class="brand">FrameCheck <span data-ko="영상 지연 검토">Video delay review</span></div><nav>
-<a href="demo/FrameCheck-Demo.en.mp4" data-ko="88초 영상">88 s demo</a>
+<a href="demo/FrameCheck-Demo.en.mp4" data-ko="108초 영상">108 s demo</a>
 <a href="#results" data-ko="검증 결과">Validation</a>
 <a href="https://framecheck-genhacks.vercel.app/pilot-v4/Pilot.html" data-ko="새 비교 시험" id="trialLink">New user trial</a>
 <a href="QNX.html" data-ko="QNX 적용 사례">QNX case study</a>

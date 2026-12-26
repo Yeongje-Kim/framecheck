@@ -2,7 +2,7 @@
 
 **Find the first confirmed delay in a video feed.** Open a source recording and its output side by side, inspect the images on either side of the delay limit, and export the evidence. Your own videos stay on your device.
 
-[Open FrameCheck](https://framecheck-genhacks.vercel.app/) · [Watch the 88-second demo](https://framecheck-genhacks.vercel.app/demo/) · [Read the guide](https://framecheck-genhacks.vercel.app/README.html) · [한국어로 열기](https://framecheck-genhacks.vercel.app/#ko)
+[Open FrameCheck](https://framecheck-genhacks.vercel.app/) · [Watch the 108-second demo](https://framecheck-genhacks.vercel.app/demo/) · [Read the guide](https://framecheck-genhacks.vercel.app/README.html) · [한국어로 열기](https://framecheck-genhacks.vercel.app/#ko)
 
 ## How far behind are the cars?
 
@@ -12,8 +12,8 @@ The cars in the [first recorded run](loopback/runs/1-fifo/) keep moving as the r
 
 ### Try it in a minute
 
-1. Start with **View prior output**. Output #30 is 400 ms behind its source, within the 450 ms limit for this example.
-2. Choose **View first problem**. Output #31 at 1.55 s matches source #22 at 1.10 s. Nine samples × 50 ms = **450 ms**. Reaching the limit counts as a problem.
+1. Start with **View prior output**. Output #30 shows source #22. The 400 ms gap is within the 450 ms limit for this example.
+2. Choose **View first problem**. Output #31 at 1.55 s still shows source #22 from 1.10 s. Nine samples × 50 ms = **450 ms**. Reaching the limit counts as a problem.
 3. Move to #51 and select **Use current #51**. That image is 700 ms behind its source. Your [selection](demo/selection.png) is 1.00 s after the first flag. **Use suggested #31** [moves the selection back](demo/comparison.png). **Save evidence** keeps both the detector's result and your chosen output in JSON. **Sample CSV** marks your chosen row.
 4. Return to **View first problem**, then choose **Restore same time** and **View log peak**. At 7.95 s the receiver is 2,100 ms behind. Choose **Compare latest first**. At the same instant the gap is 100 ms. This receiver skipped 40 frames in that run.
 
@@ -88,7 +88,9 @@ We introduced known timing changes into [three public recordings](media/README.m
 | Single closest image | 15 / 15 | 1 / 9 | 0 | 15 / 15 |
 | FrameCheck with a range of matches | 14 / 15 | 0 / 9 | 2 | 12 / 15 |
 
-The range rule left one delayed clip and one acceptable clip unresolved. Reviewing every flagged and unresolved sample would cover 430 of 3,840 positions, including all 351 delayed positions. Of those, 47 needed review. This counts samples only. We have yet to establish whether people save time.
+FFmpeg checks the output alone for freezes. The other two methods also need a synchronized source. Picking the closest image found every start here but raised a false alarm. The range rule avoided that false alarm and left one delayed clip and one acceptable clip unresolved.
+
+Reviewing every flagged and unresolved sample would cover 430 of 3,840 positions, including all 351 delayed positions. Of those, 47 needed review. This counts samples only. We have yet to establish whether people save time.
 
 - **[Controlled results](benchmark.json)** include per-clip outcomes, the two baselines and alignment probes. [The benchmark script](benchmark.cjs) shows how the comparison works.
 - **[Fourth recording](holdout/README.md)** tested a separate scene. FrameCheck flagged all five delayed clips and held two of three acceptable clips. Heavy compression pushed one first flag 650 ms past the actual start.
@@ -117,4 +119,4 @@ python -B holdout/run.py
 
 The [Puffer study](field/README.md) ranks playback traces for a limited review budget using public buffer logs. It evaluates a separate task. The [QNX case study](https://framecheck-genhacks.vercel.app/QNX.html) describes an earlier rear-camera warning workflow. FrameCheck runs independently of QNX.
 
-[Sources and development credits](NOTICE.md) · [English captions](demo/FrameCheck-Demo.en.srt) · [Korean captions](demo/FrameCheck-Demo.ko.srt)
+[Sources and development credits](NOTICE.md) · [Opening image](demo/FrameCheck-Cover.jpg) · [English captions](demo/FrameCheck-Demo.en.srt) · [Korean captions](demo/FrameCheck-Demo.ko.srt)

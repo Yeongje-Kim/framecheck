@@ -27,17 +27,34 @@ media = site / "demo" / "FrameCheck-Demo.en.mp4"
 video, audio = json.loads(subprocess.check_output([
     "ffprobe","-v","error","-of","json","-show_streams",str(media)
 ]))["streams"]
-assert video["codec_name"] == "h264" and int(video["nb_frames"]) == 1760
+assert (video["codec_name"], video["width"], video["height"], int(video["nb_frames"])) == ("h264", 1920, 1080, 2160)
+assert video["avg_frame_rate"] == "20/1"
 assert audio["codec_name"] == "aac" and audio["channels"] == 2
-assert all(abs(float(stream["duration"]) - 88) < 0.03 for stream in (video,audio))
+duration = 108
+assert all(abs(float(stream["duration"]) - duration) < 0.03 for stream in (video,audio))
+assert files["demo/FrameCheck-Demo.en.mp4"] == (root / "demo/FrameCheck-Demo.en.mp4").read_bytes()
 timings = []
 for lang in ("en", "ko"):
     stem = f"demo/FrameCheck-Demo.{lang}"
-    marks = [line for line in files[stem + ".srt"].decode("utf-8-sig").splitlines() if "-->" in line]
+    source = files[stem + ".srt"].decode("utf-8-sig")
+    assert source == (root / (stem + ".srt")).read_text(encoding="utf-8-sig")
+    marks = [line for line in source.splitlines() if "-->" in line]
     vtt = [line for line in files[stem + ".vtt"].decode("utf-8").splitlines() if "-->" in line]
-    assert len(marks) == 24 and vtt == [line.replace(",", ".") + " line:0" for line in marks]
+    assert len(marks) == 39 and vtt == [
+        line.replace(",", ".") + (" line:0" if n in (12, 18, 19, 20) else "")
+        for n, line in enumerate(marks, 1)]
     timings.append(marks)
 assert timings[0] == timings[1]
+starts = []
+previous_end = 0
+for timing in timings[0]:
+    match = re.fullmatch(r"00:([0-5]\d):([0-5]\d),(\d{3}) --> 00:([0-5]\d):([0-5]\d),(\d{3})", timing)
+    assert match, timing
+    m, s, ms, n, t, ts = map(int, match.groups())
+    start, end = (60*m+s)*1000+ms, (60*n+t)*1000+ts
+    assert previous_end <= start < end <= duration*1000, timing
+    previous_end = end
+    starts.append(f"PT{start/1000:.3f}S")
 # A file: page cannot load a sibling text track in some browsers.
 # Inline only the verified captions for the offline player.
 player = files["demo/index.html"].replace(b"media-src 'self';", b"media-src 'self' data:;")
@@ -47,7 +64,9 @@ for lang in ("en","ko"):
     player = player.replace(b'src="' + name.encode() + b'"', b'src="' + inline + b'"')
 assert player.count(b"data:text/vtt;base64,") == 2
 files["demo/index.html"] = player
-assert files["demo/index.html"].count(b"<time ") == 11
+assert re.findall(r'<time datetime="([^"]+)">', player.decode("utf-8")) == starts
+poster = b"data:image/jpeg;base64," + base64.b64encode((root / "demo/FrameCheck-Cover.jpg").read_bytes())
+assert b'poster="' + poster + b'"' in player
 viewer = (root / "FrameCheck.html").read_bytes()
 assert viewer.count(b'application/octet-stream" id="asset') == 31
 assert b'link rel="stylesheet"' not in viewer

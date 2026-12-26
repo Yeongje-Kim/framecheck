@@ -1,115 +1,173 @@
 1
-00:00:00,150 --> 00:00:01,900
-These cars are still moving.
+00:00:00,350 --> 00:00:03,950
+On a rear camera, how old is
+the picture you're looking at?
 
 2
-00:00:02,200 --> 00:00:04,500
-But how far behind
-is the live video?
+00:00:04,350 --> 00:00:06,600
+I slowed down a traffic preview.
 
 3
-00:00:05,050 --> 00:00:07,400
-We added a processing delay
-to find out.
+00:00:06,700 --> 00:00:09,700
+The cars kept moving,
+but by the last frame,
 
 4
-00:00:08,300 --> 00:00:11,550
-FrameCheck compares the output
-with earlier source frames.
+00:00:09,750 --> 00:00:12,800
+the picture was 2.1 seconds behind.
 
 5
-00:00:11,900 --> 00:00:15,100
-Here, even the closest match
-is 9 frames late.
+00:00:13,150 --> 00:00:16,850
+I built FrameCheck for GenHacks
+to find the first late frame.
 
 6
-00:00:16,450 --> 00:00:18,800
-Output 31 is the first problem.
+00:00:16,950 --> 00:00:19,300
+I open two synchronized recordings.
 
 7
-00:00:19,450 --> 00:00:22,950
-Pick a later frame, and you can see
-how far you missed the start.
+00:00:19,500 --> 00:00:21,550
+Both stay on my computer.
 
 8
-00:00:24,400 --> 00:00:27,150
-Use the suggested frame
-to correct your answer.
+00:00:21,850 --> 00:00:23,600
+Watch the car on the right.
 
 9
-00:00:27,650 --> 00:00:31,300
-Now compare the same instant
-under two different queue policies.
+00:00:23,650 --> 00:00:27,000
+FrameCheck looks for the same picture
+in the source video.
 
 10
-00:00:32,400 --> 00:00:35,050
-Processing every frame
-creates a backlog.
+00:00:27,050 --> 00:00:30,450
+Output frame 30 matches
+source frame 22.
 
 11
-00:00:35,700 --> 00:00:39,200
-When the preview ends,
-42 frames are still waiting.
+00:00:30,850 --> 00:00:32,300
+Step forward once.
 
 12
-00:00:40,550 --> 00:00:42,050
-Keep the same workload.
+00:00:32,500 --> 00:00:34,450
+It's still showing 22.
 
 13
-00:00:42,850 --> 00:00:46,900
-This time, whenever the decoder
-is free, take the newest frame.
+00:00:34,600 --> 00:00:38,800
+The gap just went from
+400 to 450 milliseconds.
 
 14
-00:00:48,350 --> 00:00:51,400
-Peak delay drops to
-150 milliseconds.
+00:00:38,900 --> 00:00:40,650
+That's the limit I set.
 
 15
-00:00:51,850 --> 00:00:55,300
-The tradeoff?
-We skipped 123 frames.
+00:00:41,000 --> 00:00:43,700
+In a test, a reviewer
+spotted a delay
 
 16
-00:00:56,200 --> 00:00:59,300
-We checked the results against
-independent playback logs.
+00:00:43,750 --> 00:00:45,700
+but marked it a second late.
 
 17
-00:00:59,500 --> 00:01:03,350
-All 1,440 decisions agreed
-in this local test.
+00:00:45,800 --> 00:00:48,600
+I put these two previews
+side by side.
 
 18
-00:01:04,300 --> 00:01:07,050
-We also added known delays
-to public footage.
+00:00:48,950 --> 00:00:50,800
+Here's how that can happen.
 
 19
-00:01:07,550 --> 00:01:11,400
-We caught 14 of 15 delays
-and left two clips for review.
+00:00:50,950 --> 00:00:52,500
+I picked 51.
 
 20
-00:01:12,550 --> 00:01:14,050
-On a separate recording,
+00:00:52,650 --> 00:00:55,750
+One click moves my selection
+back to 31,
 
 21
-00:01:14,200 --> 00:01:18,800
-heavy compression hid the start
-of a problem for 650 milliseconds.
+00:00:55,800 --> 00:00:57,650
+and I can save the evidence.
 
 22
-00:01:20,150 --> 00:01:22,850
-Try your own synchronized videos
-in the browser.
+00:00:57,950 --> 00:01:01,550
+I ran the test again
+with the same processing delay.
 
 23
-00:01:22,950 --> 00:01:25,800
-FrameCheck measures how far
-the picture falls behind,
+00:01:01,700 --> 00:01:04,800
+This time, whenever
+the decoder was free,
 
 24
-00:01:25,900 --> 00:01:27,800
-without uploading your files.
+00:01:04,850 --> 00:01:06,900
+it took the newest frame waiting.
 
+25
+00:01:07,150 --> 00:01:09,500
+Now the gap is a tenth of a second.
+
+26
+00:01:09,650 --> 00:01:11,850
+That cost me 40 frames.
+
+27
+00:01:12,050 --> 00:01:15,000
+For an archive,
+I'd keep a separate recording.
+
+28
+00:01:15,350 --> 00:01:18,900
+I checked the results against
+independent playback logs.
+
+29
+00:01:19,050 --> 00:01:20,850
+Across nine local runs,
+
+30
+00:01:20,900 --> 00:01:23,800
+all 1,440 decisions matched.
+
+31
+00:01:24,250 --> 00:01:27,000
+Then I added delays
+to public footage.
+
+32
+00:01:27,100 --> 00:01:30,200
+A freeze detector caught
+3 of 15 problems.
+
+33
+00:01:30,400 --> 00:01:32,200
+FrameCheck caught 14.
+
+34
+00:01:32,550 --> 00:01:35,450
+Compression can make
+different frames look alike.
+
+35
+00:01:35,500 --> 00:01:37,750
+On this clip,
+the first confirmed delay
+
+36
+00:01:37,800 --> 00:01:40,450
+showed up 650 milliseconds late.
+
+37
+00:01:40,850 --> 00:01:42,650
+Try it in your browser.
+
+38
+00:01:42,750 --> 00:01:45,450
+Open the traffic example
+at frame 30,
+
+39
+00:01:45,550 --> 00:01:47,600
+and step forward once.

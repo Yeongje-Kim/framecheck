@@ -6,6 +6,8 @@ FrameCheck was developed for GenHacks. The project includes a general video matc
 
 The earlier Rearview project for STEM For Tomorrow included a QNX camera guard, replay viewer, recorder and logs. The [case study](https://framecheck-genhacks.vercel.app/QNX.html) explains how that work relates to video review. The earlier code, camera frames and private logs are outside this distribution.
 
+The [opening image](demo/FrameCheck-Cover.jpg) reuses the creator’s cabin illustration from the earlier QNX Figma project. It introduces a possible use for the tool. The 2.1-second result comes from the local TCP experiment with Munich traffic footage. The demo combines recordings and actual application captures with an added cursor to show where to click.
+
 ## Recordings
 
 The experiments use edited excerpts of four works released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

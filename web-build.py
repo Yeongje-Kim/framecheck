@@ -184,40 +184,60 @@ available, filter those directly. This test concerns log triage only.</p>
 <a href="https://puffer.stanford.edu/data-description/">Data description</a></p>""", "../")
 
 
+def parse_cues(source, name, duration):
+    """Read the subtitle timeline exactly, including fractional cue starts."""
+    require(source.strip(), "Empty captions in " + name)
+    cues = []
+    for number, block in enumerate(re.split(r"\n[ \t]*\n+", source.strip()), 1):
+        lines = block.splitlines()
+        require(len(lines) >= 3 and lines[0] == str(number), f"Invalid cue {number} in {name}")
+        match = re.fullmatch(r"00:([0-5]\d):([0-5]\d),(\d{3}) --> 00:([0-5]\d):([0-5]\d),(\d{3})", lines[1])
+        require(match, f"Invalid time at cue {number} in {name}")
+        m, s, ms, n, t, ts = map(int, match.groups())
+        start, end = (60*m+s)*1000+ms, (60*n+t)*1000+ts
+        require((cues[-1][1] if cues else 0) <= start < end <= duration*1000,
+                f"Overlapping or out-of-range cue {number} in {name}")
+        text = " ".join(lines[2:]).strip()
+        require(text and "-->" not in text, f"Check text at cue {number} in {name}")
+        cues.append((start, end, lines[1], text))
+    return cues
+
+
 def demo(files):
     stem = "FrameCheck-Demo"
+    duration = 108
     files[f"demo/{stem}.en.mp4"] = (BASE / f"demo/{stem}.en.mp4").read_bytes()
+    cover = (BASE / "demo/FrameCheck-Cover.jpg").read_bytes()
+    require(cover.startswith(b"\xff\xd8\xff") and cover.endswith(b"\xff\xd9"), "Invalid JPEG cover")
+    poster = "data:image/jpeg;base64," + base64.b64encode(cover).decode("ascii")
+    tracks = {}
     for language in ("en", "ko"):
         name = f"demo/{stem}.{language}"
         source = read(name + ".srt")
-        captions, count = re.subn(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", source)
-        require(count == 48 and source.count("-->") == 24, "Expected 24 narration cues")
+        tracks[language] = parse_cues(source, name, duration)
         files[name + ".srt"] = source
-        # The lower strip carries the timestamps and frame numbers. Reserve the
-        # top margin instead. Keep the SRT files compatible with other players.
+        # Keep the pointer and controls visible. During the step and scrub
+        # actions the important controls are in the lower part of the frame.
         blocks = []
-        for cue in captions.strip().split("\n\n"):
-            number, timing, *lines = cue.splitlines()
-            blocks.append(f"{number}\n{timing} line:0\n{' '.join(lines)}")
+        for number, (_, _, timing, text) in enumerate(tracks[language], 1):
+            position = " line:0" if number in (12, 18, 19, 20) else ""
+            blocks.append(f"{number}\n{timing.replace(',', '.')}{position}\n{escape(text, quote=False)}")
         files[name + ".vtt"] = "WEBVTT\n\n" + "\n\n".join(blocks) + "\n"
-    paragraphs = [[] for _ in range(11)]
-    for cue in files[f"demo/{stem}.en.srt"].strip().split("\n\n"):
-        _, timing, *lines = cue.splitlines()
-        start = 60 * int(timing[3:5]) + int(timing[6:8])
-        paragraphs[start // 8].append(" ".join(lines))
-    require(all(paragraphs), "Each scene needs narration")
+    require([cue[:2] for cue in tracks["en"]] == [cue[:2] for cue in tracks["ko"]],
+            "English and Korean captions must follow the same timeline")
     transcript = "".join(
-        f'<p><time datetime="PT{i*8}S">{i*8//60}:{i*8%60:02}</time><span>{escape(" ".join(p))}</span></p>'
-        for i,p in enumerate(paragraphs))
-    files["demo/index.html"] = page("When does the preview fall behind?", f"""
-<video controls playsinline preload="metadata" src="{stem}.en.mp4" aria-label="88 second FrameCheck demonstration">
+        f'<p><time datetime="PT{start/1000:.3f}S">{start//60000}:{start//1000%60:02}</time>'
+        f'<span>{escape(text)}</span></p>' for start, _, _, text in tracks["en"])
+    files["demo/index.html"] = page("Find the first delayed frame", f"""
+<video controls playsinline preload="metadata" poster="{poster}" src="{stem}.en.mp4" aria-label="{duration}-second FrameCheck demonstration">
 <track kind="captions" srclang="en" label="English" src="{stem}.en.vtt" default>
 <track kind="captions" srclang="ko" label="한국어" src="{stem}.ko.vtt">
 </video>
-<p>Watch the gap reach 450 ms at output #31. Then see how skipping 40 frames
-changes the last image in the preview at the end of this eight-second recording.</p>
+<p>Step from output #30 to #31 to see the delay reach 450 ms. Then compare two
+ways to handle a backlog. Taking the newest frame cut the final gap from 2,100 ms
+to 100 ms and skipped 40 frames in this run.</p>
 <p><a href="../index.html">Try the same recording</a> · <a href="../loopback/README.html">Inspect all nine runs</a></p>
-<details class="transcript"><summary>Read the 88-second transcript</summary>{transcript}</details>
+<details class="transcript"><summary>Read the English transcript</summary>{transcript}</details>
 <p>English narration generated in ElevenLabs with the creator’s own voice model.</p>
 <p><a href="{stem}.en.mp4">MP4 video</a> ·
 <a href="{stem}.en.srt" download>English captions</a> ·
